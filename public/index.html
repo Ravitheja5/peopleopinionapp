@@ -13,7 +13,7 @@ p.q{font-weight:600}small a{color:inherit}
 <p><small>Answers have no names attached. We store only what you type. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
 <script>
 // EDIT THESE THREE
-const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers',WA='6300442917';
+const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers',WA='916300442917';
 const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
 const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
@@ -39,5 +39,6 @@ btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('htt
 btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
 (id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
 </script></body></html>
+
 
 
