@@ -22,12 +22,15 @@ button.o:nth-of-type(4n+1){background:#ffe3ec}button.o:nth-of-type(4n+2){backgro
 .k b{display:block;background:var(--t);padding:8px 14px;font-size:.95rem}.k span{display:block;padding:14px;font-size:1.25rem;font-weight:800;text-align:center}
 .k:nth-of-type(4n+1){--t:#ffc2d4}.k:nth-of-type(4n+2){--t:#bfe3ff}.k:nth-of-type(4n+3){--t:#c4efc9}.k:nth-of-type(4n){--t:#ffe2a8}
 </style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading… (first time can take up to a minute)</div>
-<p><small>The page owner sees the name you enter with your answers. Owners can delete their page any time. <a href="/privacy.html" style="color:#ffd166">Privacy policy</a>. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
+<p><small>The page owner sees the name you enter with your answers. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: <a href="mailto:support@sanchays.com" style="color:#ffd166">support@sanchays.com</a></small></p></main>
 <script>
 // SETTINGS
 const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers';
-const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
-const O=[['Your kindness 💛','Your humour 😂','Your confidence 😎','You always help 🤝'],
+const Q=['How well do I control my anger?','How much can you trust me?','How fun am I to be with?','What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
+const O=[['100% Super calm 😇','75% Mostly calm 🙂','50% Depends on the day 😤','25% Volcano 🌋'],
+['100% With my life 🤝','75% A lot 😊','50% Sometimes 🤔','25% Still testing 👀'],
+['100% Non-stop fun 🤩','75% Great company 😄','50% Good in small doses 😅','25% Serious type 🧐'],
+['Your kindness 💛','Your humour 😂','Your confidence 😎','You always help 🤝'],
 ['Phone addiction 📱','Getting angry fast 😤','Coming late ⏰','Overthinking 🤯'],
 ['Very friendly 😊','Full attitude 😎','Silent type 🤫','Funny person 😂'],
 ['Hard work 💪','Smart thinking 🧠','Loyalty 🤝','Positive energy ✨'],
@@ -42,11 +45,11 @@ function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=t
 function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
 function create(){app.textContent='';let mine;try{mine=localStorage.getItem('mine')}catch{}if(mine)btn('Open my page',()=>location.href='/'+mine);el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
 const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
-const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<4;c.value=q;l.append(c,q);return c});
+const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<5;c.value=q;l.append(c,q);return c});
 el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
-btn('Create my page',async()=>{const d=await api({action:'create',name:n.value,questions:boxes.filter(c=>c.checked).map(c=>c.value)});location.href='/?p='+d.id+'#'+d.key})}
+btn('Create my page',async()=>{if(boxes.filter(c=>c.checked).length>8)return alert('Choose up to 8 questions.');const d=await api({action:'create',name:n.value,questions:boxes.filter(c=>c.checked).map(c=>c.value)});location.href='/?p='+d.id+'#'+d.key});tell()}
 async function friend(){const d=await api({action:'get',id}),ans=[];let i=0,who='';
-const send=async()=>{app.textContent='';el('p','Sending…');try{await api({action:'answer',id,answers:ans,who});app.textContent='';el('p','🎊',{className:'g'});el('p','Thank you '+who+'! Sent to '+d.name,{className:'q'});btn('Make my own page',()=>location.href='/')}catch(e){alert(e.message);i=0;show()}};
+const send=async()=>{app.textContent='';el('p','Sending…');try{await api({action:'answer',id,answers:ans,who});app.textContent='';el('p','🎊',{className:'g'});el('p','Thank you '+who+'! Sent to '+d.name,{className:'q'});el('p','Now YOUR turn: what do friends think about you? 😏',{className:'q'});btn('Make my own page',()=>location.href='/');tell()}catch(e){alert(e.message);i=0;show()}};
 const next=v=>{ans[i]=v;i++;i<d.questions.length?show():send()};
 function show(){app.textContent='';el('progress','',{max:d.questions.length,value:i});
 el('p',d.name+' asks: '+d.questions[i],{className:'q'});
@@ -55,11 +58,27 @@ el('button','Skip',{className:'s',onclick:()=>next('')})}
 app.textContent='';el('p','🥳',{className:'g'});el('p','Hey! '+d.name+' wants your honest opinion',{className:'q'});
 const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});el('small',d.name+' will see this name');
 btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()})}
+const M={[Q[0]]:'😤 Anger control',[Q[1]]:'🤝 Trust',[Q[2]]:'🎉 Fun'};
+function meters(d){return Object.keys(M).map(q=>{const i=d.questions.indexOf(q),v=d.answers.map(a=>parseInt(a[i])).filter(x=>x>0);return v.length?[M[q],Math.round(v.reduce((s,x)=>s+x,0)/v.length)]:null}).filter(Boolean)}
+const title=n=>n>=10?'Living Legend 👑':n>=5?'Friendship Magnet 🧲':n>=3?'Crowd Favourite 🌟':n>=1?'Rising Star ⭐':'Mystery Person 🕵️';
+function card(d){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#ff5f6d');g.addColorStop(.5,'#a63ec5');g.addColorStop(1,'#3a47d5');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.textAlign='center';
+const t=(s,y,size,col='#fff')=>{x.fillStyle=col;x.font='800 '+size+'px system-ui,sans-serif';x.fillText(s,540,y,980)};
+t('✨ Honest Opinion ✨',190,76,'#ffd166');t(d.name,370,120);t(d.total+(d.total===1?' friend has':' friends have')+' spoken 👀',470,56);t(title(d.total),590,70,'#ffd166');
+let y=760;meters(d).forEach(([l,v])=>{t(l+': '+v+'%',y,62);x.fillStyle='#ffffff40';x.fillRect(140,y+35,800,42);x.fillStyle='#ffd166';x.fillRect(140,y+35,8*v,42);y+=200});
+t('What do YOU think of me?',1550,64);t('Link in my status 👇',1650,52,'#ffd166');t(location.host,1800,38);return c}
+function story(d){const c=card(d),img=document.createElement('img');img.src=c.toDataURL('image/png');img.style.cssText='width:100%;border-radius:18px;margin-top:14px';app.append(img);
+let file;c.toBlob(b=>file=new File([b],'honest-opinion.png',{type:'image/png'}));
+btn('📸 Share my story card',async()=>{if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]}).catch(()=>{});else{const a=document.createElement('a');a.href=img.src;a.download='honest-opinion.png';a.click()}});
+el('small','Put this card on your status, then add your friend link with it.')}
+function tell(){btn('📣 Tell friends about this app',()=>open('https://wa.me/?text='+encodeURIComponent('Find out what your friends really think about you 👀 Free to create: '+location.origin)))}
 let timer;
 async function owner(edit){clearTimeout(timer);edit=edit===true;const d=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}app.textContent='';
 el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
-share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
+share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly for my New Year:');
+el('p','Your title: '+title(d.total),{className:'q'});
+meters(d).forEach(([l,v])=>{el('div',l+': '+v+'%',{className:'a'}).append(Object.assign(document.createElement('progress'),{max:100,value:v}))});
+if(d.total)story(d);
 d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answers[n];if(!a){el('p','🔒 Answers locked',{className:'a'});return}a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
 if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
 el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
