@@ -17,6 +17,10 @@ body{background:radial-gradient(#ffffff40 2px,transparent 3px) 0 0/46px 46px,lin
 .c{border:5px solid #ffd166}
 button.o:nth-of-type(4n+1){background:#ffe3ec}button.o:nth-of-type(4n+2){background:#e2f4ff}button.o:nth-of-type(4n+3){background:#e6fbe8}button.o:nth-of-type(4n){background:#fff2d6}
 .g{text-align:center;font-size:2.6rem;margin:0}
+.f{margin:20px 0 6px;padding:10px 16px;border-radius:99px;background:#231650;color:#ffd166;font-weight:800;text-align:center}
+.k{margin:12px 0;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #23165030;border:2px solid var(--t)}
+.k b{display:block;background:var(--t);padding:8px 14px;font-size:.95rem}.k span{display:block;padding:14px;font-size:1.25rem;font-weight:800;text-align:center}
+.k:nth-of-type(4n+1){--t:#ffc2d4}.k:nth-of-type(4n+2){--t:#bfe3ff}.k:nth-of-type(4n+3){--t:#c4efc9}.k:nth-of-type(4n){--t:#ffe2a8}
 </style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading…</div>
 <p><small>The page owner sees the name you enter with your answers. We store only your name and answers. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
 <script>
@@ -55,8 +59,9 @@ async function owner(){const d=await api({action:'results',id,key});app.textCont
 el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
 share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
-d.answers.forEach((a,n)=>{el('p','💌 '+d.names[n],{className:'q'});a.forEach((x,i)=>x&&el('p',d.questions[i]+' → '+x,{className:'a'}))});
-if(d.locked){el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
+d.answers.forEach((a,n)=>{el('div','💌 '+d.names[n],{className:'f'});a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
+if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
+el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
 el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
 btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id)))}
 btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
