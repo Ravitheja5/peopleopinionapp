@@ -63,7 +63,7 @@ d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answer
 if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
 el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
 el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
-btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id)))}
+btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id+'. Name or number used for payment: ')))}
 btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
 (id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
 </script></body></html>

@@ -27,6 +27,11 @@ async function handler(req, res) {
       await db('pages', 'POST', { id, owner_key: key, name, questions });
       return out({ id, key });
     }
+    const admin = () => E.ADMIN_KEY && b.admin === E.ADMIN_KEY;
+    if (b.action === 'admin_list') {
+      if (!admin()) return out({ error: 'Wrong admin key.' }, 403);
+      return out(await db('pages?select=id,name,created_at,unlocked,answers(count)&order=created_at.desc&limit=500'));
+    }
     const id = clean(b.id, 20);
     if (!/^[\w-]+$/.test(id)) return out({ error: 'Page not found.' }, 404);
     const [p] = await db(`pages?id=eq.${id}`);
@@ -43,6 +48,10 @@ async function handler(req, res) {
     if (b.action === 'admin_unlock') {
       if (!E.ADMIN_KEY || b.admin !== E.ADMIN_KEY) return out({ error: 'Wrong admin key.' }, 403);
       await unlock(id); return out({ ok: true, name: p.name });
+    }
+    if (b.action === 'admin_lock') {
+      if (!admin()) return out({ error: 'Wrong admin key.' }, 403);
+      await db(`pages?id=eq.${id}`, 'PATCH', { unlocked: false }); return out({ ok: true });
     }
     if (b.key !== p.owner_key) return out({ error: 'This owner link is not valid.' }, 403);
     if (b.action === 'delete') { await db(`pages?id=eq.${id}`, 'DELETE'); return out({ ok: true }); }

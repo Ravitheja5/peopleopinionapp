@@ -1,7 +1,17 @@
-﻿<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin unlock</title>
-<body style="background:#fff2d6;color:#231650;font:18px system-ui;max-width:360px;margin:30px auto;padding:0 16px">
-<h2>Unlock a page</h2><p><input id="i" placeholder="Page code"></p><p><input id="k" type="password" placeholder="Admin key"></p><button id="b">Unlock</button><p id="m"></p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Opinion admin</title>
+<style>body{margin:0 auto;max-width:520px;padding:20px 14px;background:#fff2d6;color:#231650;font:16px system-ui}
+input,button{font:inherit;padding:11px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:5px 0}
+button{background:#231650;color:#ffd166;font-weight:700;border:0}.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0;border-left:8px solid #ff5f6d}.c.u{border-color:#2fbf71}</style>
+<h2>Admin</h2><input id="k" type="password" placeholder="Admin key"><button id="go">Load pages</button><input id="q" placeholder="Search page code or name"><p id="m"></p><div id="list"></div>
 <script>
-const API='https://peopleopinionapp-backend.onrender.com';
-b.onclick=async()=>{m.textContent='Wait…';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'admin_unlock',id:i.value.trim(),admin:k.value})});const d=await r.json();m.textContent=r.ok?'Unlocked: '+d.name:d.error}catch{m.textContent='Server not reachable'}}
-</script>
+const API='https://peopleopinionapp-backend.onrender.com';let rows=[];
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,admin:k.value})});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
+async function load(){m.textContent='Loading…';try{rows=await api({action:'admin_list'});draw()}catch(e){m.textContent=e.message}}
+function draw(){const t=q.value.trim().toLowerCase(),paid=rows.filter(p=>p.unlocked).length;m.textContent='Pages: '+rows.length+' | Unlocked: '+paid;list.textContent='';
+rows.filter(p=>(p.id+' '+p.name).toLowerCase().includes(t)).forEach(p=>{const c=document.createElement('div');c.className='c'+(p.unlocked?' u':'');
+const i=document.createElement('div');i.textContent=p.name+' | code: '+p.id+' | friends: '+(p.answers[0]?.count||0)+' | '+new Date(p.created_at).toLocaleString('en-IN');
+const b=document.createElement('button');b.textContent=p.unlocked?'Lock again':'Unlock';
+b.onclick=async()=>{if(!confirm(b.textContent+': '+p.name+' ('+p.id+')?'))return;try{await api({action:p.unlocked?'admin_lock':'admin_unlock',id:p.id});await load()}catch(e){alert(e.message)}};
+c.append(i,b);list.append(c)})}
+go.onclick=load;q.oninput=draw;
+</script></html>
