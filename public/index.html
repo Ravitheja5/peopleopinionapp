@@ -23,6 +23,7 @@ button.row{background:#fff;display:flex;justify-content:space-between;text-align
 progress{width:100%;height:14px;accent-color:#f0527a}
 small{display:block;text-align:center;color:#cfc6f0;margin-top:8px}small a{color:#ffd166}
 p{text-align:center}
+button.god{font-size:1.55rem;padding:24px 15px;margin-top:18px;background:linear-gradient(90deg,#ffd166,#ffb347);box-shadow:0 0 28px #ffd166aa}
 #wish{position:fixed;left:14px;right:14px;bottom:14px;max-width:412px;margin:auto;width:auto;z-index:5;background:linear-gradient(90deg,#ff5f6d,#a63ec5);color:#fff;box-shadow:0 8px 24px #0008}
 </style></head><body><canvas id="fx"></canvas><main id="app">Loading…</main>
 <script>
@@ -55,6 +56,10 @@ t('✨ Honest Opinion ✨',190,76,'#ffd166');t(d.name,370,120);t(d.total+(d.tota
 let y=760;meters(d).forEach(([l,v])=>{t(l+': '+v+'%',y,62);x.fillStyle='#ffffff40';x.fillRect(140,y+35,800,42);x.fillStyle='#ffd166';x.fillRect(140,y+35,8*v,42);y+=200});
 t('What do YOU think of me?',1550,64);t('Link in my status 👇',1650,52,'#ffd166');t(location.host,1800,38);return c}
 let rocket=()=>{},pop=()=>{};
+const voice=new Audio('/wishes.mp3');
+function godButton(){const b=el('button','✨ Wishes from God ✨',{className:'god'}),label=b.textContent;
+const reset=()=>b.textContent=label;voice.onended=reset;
+b.onclick=()=>{if(!voice.paused){voice.pause();reset();return}voice.currentTime=0;b.textContent='🔊 Playing… tap to stop';voice.play().catch(()=>{reset();alert('Could not play the audio. Please try again.')})};return b}
 // bursts timed with the sound, plus flying crackers and a gentle shake
 function bigshow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 for(const t of [0,450,950,1500,2000,2400,3000,3300,3900,4500,4800,5300])setTimeout(()=>{pop();rocket();app.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],200)},t);
@@ -79,7 +84,7 @@ function hero(line){const h=el('div','',{className:'hero'});h.innerHTML='<p clas
 
 // visitor without a link: greeting, then create page
 function landing(){clear();const h=hero('Find out what your friends really think about you');let mine;try{mine=localStorage.getItem('mine')}catch{}
-h.append(btn('Start ✨',()=>go('create')));if(mine)h.append(btn('Open my page',()=>location.href='/'+mine,'s'));footer();wish()}
+h.append(btn('Start ✨',()=>{voice.pause();go('create')}),godButton());if(mine)h.append(btn('Open my page',()=>location.href='/'+mine,'s'));footer();wish()}
 function create(){clear();el('h1','Create your page');const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
 el('p','Pick up to 8 questions');
 const boxes=Q.map((q,i)=>{const l=el('label');const c=Object.assign(document.createElement('input'),{type:'checkbox',checked:i<5,value:q});l.append(c,q);return c});
