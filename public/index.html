@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Mirror</title>
+<style>
+:root{--bg:#dfe9ee;--card:#fff;--ink:#14213d;--accent:#5b2a86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:24px 18px}h1{font:600 2rem/1.15 Georgia,serif}
+.c{background:var(--card);border-radius:200px 200px 16px 16px;padding:60px 20px 20px;border:6px solid #b8c7d1}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid #9fb0bc;border-radius:8px;margin:6px 0}
+label{display:block;margin:8px 0}label input{width:auto;margin-right:8px}
+button{width:100%;font:600 1rem system-ui;padding:14px;margin-top:10px;border:0;border-radius:8px;background:var(--accent);color:#fff}
+p.q{font-weight:600}small a{color:inherit}
+</style></head><body><main><h1>Honest Mirror</h1><div class="c" id="app">Loading…</div>
+<p><small>Answers have no names attached. We store only what you type. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: YOUR_EMAIL</small></p></main>
+<script>
+// EDIT THESE THREE
+const API='https://YOUR-APP.onrender.com',PAY='https://peerseek.io/YOUR_PRODUCT',WA='91XXXXXXXXXX';
+const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
+const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
+function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Server error. Try again.'}));if(!r.ok)throw new Error(d.error);return d}
+function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert(e.message)}b.disabled=false}}
+function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
+function create(){app.textContent='';el('p','Happy New Year! Before 2027 begins, find out what your friends really think of you 🪞',{className:'q'});
+const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
+const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<4;c.value=q;l.append(c,q);return c});
+el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
+btn('Create my page',async()=>{const d=await api({action:'create',name:n.value,questions:boxes.filter(c=>c.checked).map(c=>c.value)});location.href='/?p='+d.id+'#'+d.key})}
+async function friend(){const d=await api({action:'get',id});app.textContent='';el('p',d.name+' wants your honest opinion. No need to tell your name.',{className:'q'});
+const t=d.questions.map(q=>{el('p',q);return el('textarea','',{maxLength:500,placeholder:'You can skip this'})});
+btn('Send my answers',async()=>{await api({action:'answer',id,answers:t.map(x=>x.value)});app.textContent='';el('p','🎉 Sent. Thank you!');btn('Make my own page',()=>location.href='/')})}
+async function owner(){const d=await api({action:'results',id,key});app.textContent='';
+el('p',d.name+', friends who answered: '+d.total,{className:'q'});
+el('p','Save this page’s link. It is your private key to the answers.');
+share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
+d.answers.forEach((a,n)=>{el('p','Friend '+(n+1),{className:'q'});a.forEach((x,i)=>x&&el('p',d.questions[i]+' '+x))});
+if(d.locked){el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
+el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
+btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id)))}
+btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
+(id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
+</script></body></html>
