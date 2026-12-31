@@ -3,7 +3,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1d1240;background-image:linear-gradient(170deg,#1d1240,#4b1d6b);background-attachment:fixed;color:#fff;font:500 17px/1.45 'Baloo 2',system-ui,sans-serif}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{position:fixed;z-index:4;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;max-width:440px;margin:auto;padding:22px 18px 40px}
 h1{font-size:1.9rem;line-height:1.2;margin:8px 0 16px;text-align:center}
 .hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
@@ -54,20 +54,26 @@ const t=(s,y,size,col='#fff')=>{x.fillStyle=col;x.font='800 '+size+'px system-ui
 t('✨ Honest Opinion ✨',190,76,'#ffd166');t(d.name,370,120);t(d.total+(d.total===1?' friend has':' friends have')+' spoken 👀',470,56);t(title(d.total),590,70,'#ffd166');
 let y=760;meters(d).forEach(([l,v])=>{t(l+': '+v+'%',y,62);x.fillStyle='#ffffff40';x.fillRect(140,y+35,800,42);x.fillStyle='#ffd166';x.fillRect(140,y+35,8*v,42);y+=200});
 t('What do YOU think of me?',1550,64);t('Link in my status 👇',1650,52,'#ffd166');t(location.host,1800,38);return c}
-let rocket=()=>{};
+let rocket=()=>{},pop=()=>{};
+// bursts timed with the sound, plus flying crackers and a gentle shake
+function bigshow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+for(const t of [0,450,950,1500,2000,2400,3000,3300,3900,4500,4800,5300])setTimeout(()=>{pop();rocket();app.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],200)},t);
+for(let i=0;i<36;i++){const e=document.createElement('span');e.className='fly';e.textContent=['🧨','🎇','🎆','✨','🎉','🎊'][i%6];e.style.cssText='position:fixed;z-index:4;pointer-events:none;bottom:-50px;font-size:'+(24+Math.random()*24)+'px;left:'+Math.random()*92+'%';document.body.append(e);
+const a=e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*160-80)+'px,'+-(innerHeight*(.4+Math.random()*.6))+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],{duration:1600+Math.random()*1200,delay:Math.random()*4800,easing:'ease-out',fill:'backwards'});a.onfinish=()=>e.remove()}}
 const rockets_show=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<8;k++)setTimeout(()=>rocket(),200+k*650)};
-function party(){new Audio('/crackers.mp3').play().catch(()=>{});new Audio('/wish.m4a').play().catch(()=>{});rockets_show()}
+function party(){new Audio('/crackers.mp3').play().catch(()=>{});new Audio('/wish.m4a').play().catch(()=>{});bigshow()}
 // shown once per user, at the bottom of the home page
 function wish(){try{if(localStorage.getItem('wished'))return;localStorage.setItem('wished','1')}catch{}
 rockets_show();const b=el('button','🎆 Happy New Year! Tap for crackers 🔊',{id:'wish'});b.onclick=()=>{b.remove();party()};setTimeout(()=>b.remove(),15000)}
 // New Year fireworks
 function fireworks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('fx'),x=c.getContext('2d');let dots=[],rockets=[],flash=0;
-const burst=(px,py)=>{const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1+Math.random()*5;dots.push([px,py,Math.cos(a)*v,Math.sin(a)*v,1,h])}flash=.12};
+const burst=(px,py)=>{const h=Math.random()*360;for(let i=0;i<130;i++){const a=Math.random()*6.283,v=1+Math.random()*7;dots.push([px,py,Math.cos(a)*v,Math.sin(a)*v,1,i%3?h:(h+150)%360])}flash=.22};
+pop=()=>burst(c.width*(.1+Math.random()*.8),c.height*(.1+Math.random()*.75));
 rocket=()=>rockets.push([c.width*(.1+Math.random()*.8),c.height,c.height*(.1+Math.random()*.4)]);
 (function frame(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);
 if(flash>0){x.fillStyle='rgba(255,240,200,'+flash+')';x.fillRect(0,0,c.width,c.height);flash-=.01}
 rockets=rockets.filter(r=>{r[1]-=c.height/60;x.fillStyle='#ffe9a8';x.fillRect(r[0]-2,r[1],4,22);if(r[1]>r[2])return true;burst(r[0],r[1]);return false});
-dots=dots.filter(p=>p[4]>0);for(const p of dots){p[0]+=p[2];p[1]+=p[3];p[3]+=.025;p[4]-=.012;x.fillStyle='hsla('+p[5]+',100%,70%,'+Math.max(p[4],0)+')';x.beginPath();x.arc(p[0],p[1],2.6,0,6.3);x.fill()}
+dots=dots.filter(p=>p[4]>0);for(const p of dots){p[0]+=p[2];p[1]+=p[3];p[3]+=.025;p[4]-=.012;x.fillStyle='hsla('+p[5]+',100%,70%,'+Math.max(p[4],0)+')';x.beginPath();x.arc(p[0],p[1],4,0,6.3);x.fill();x.fillRect(p[0]-p[2]*3,p[1]-p[3]*3,2,2)}
 requestAnimationFrame(frame)})()}
 function hero(line){const h=el('div','',{className:'hero'});h.innerHTML='<p class="hny">🎉 Happy New Year</p><p class="yr">2027</p>';h.append(Object.assign(document.createElement('p'),{textContent:line}));return h}
 
