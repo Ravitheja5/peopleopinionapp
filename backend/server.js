@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import http from 'node:http';
-const E = process.env, FREE = 1; // only the first friend's first answer;
+const E = process.env, FREE = 2; // only the first friend's first 2 answers;
 const rand = n => crypto.randomBytes(n).toString('base64url');
 
 async function db(path, method = 'GET', body) {
@@ -56,7 +56,7 @@ async function handler(req, res) {
         locked = shown.flat().filter(Boolean).length - n;
         shown = [first];
       }
-      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, total: all.length, locked, answers: shown, names: names.slice(0, shown.length) });
+      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, total: all.length, locked, answers: shown, names });
     }
     out({ error: 'Unknown action' }, 400);
   } catch (e) {

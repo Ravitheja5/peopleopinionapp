@@ -59,7 +59,7 @@ async function owner(){const d=await api({action:'results',id,key});app.textCont
 el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
 share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
-d.answers.forEach((a,n)=>{el('div','💌 '+d.names[n],{className:'f'});a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
+d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answers[n];if(!a){el('p','🔒 Answers locked',{className:'a'});return}a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
 if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
 el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
 el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
