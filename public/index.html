@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Mirror</title>
 <style>
 :root{--bg:#dfe9ee;--card:#fff;--ink:#14213d;--accent:#5b2a86}
@@ -10,10 +10,10 @@ label{display:block;margin:8px 0}label input{width:auto;margin-right:8px}
 button{width:100%;font:600 1rem system-ui;padding:14px;margin-top:10px;border:0;border-radius:8px;background:var(--accent);color:#fff}
 p.q{font-weight:600}small a{color:inherit}
 </style></head><body><main><h1>Honest Mirror</h1><div class="c" id="app">Loading…</div>
-<p><small>Answers have no names attached. We store only what you type. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: YOUR_EMAIL</small></p></main>
+<p><small>Answers have no names attached. We store only what you type. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: mee-email@example.com</small></p></main>
 <script>
 // EDIT THESE THREE
-const API='https://YOUR-APP.onrender.com',PAY='https://peerseek.io/YOUR_PRODUCT',WA='91XXXXXXXXXX';
+const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/YOUR_PRODUCT',WA='91XXXXXXXXXX';
 const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
 const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
@@ -39,3 +39,4 @@ btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('htt
 btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
 (id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
 </script></body></html>
+
