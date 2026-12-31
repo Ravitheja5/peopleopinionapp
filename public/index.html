@@ -22,7 +22,10 @@ button.row{background:#fff;display:flex;justify-content:space-between;text-align
 .card.lock{background:#ffffff1f;color:#fff;text-align:center;box-shadow:none}
 progress{width:100%;height:14px;accent-color:#f0527a}
 small{display:block;text-align:center;color:#cfc6f0;margin-top:8px}small a{color:#ffd166}
-p{text-align:center}img{width:100%;border-radius:22px;margin-top:8px}
+p{text-align:center}
+#gate{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#140b30;color:#fff;border-radius:0;margin:0;padding:24px;font-size:1.8rem}
+#gate span{font-size:6rem;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.2)}}
+#gate em{font:500 1rem 'Baloo 2',system-ui;color:#cfc6f0}img{width:100%;border-radius:22px;margin-top:8px}
 </style></head><body><canvas id="fx"></canvas><main id="app">Loading…</main>
 <script>
 // SETTINGS
@@ -53,10 +56,29 @@ const t=(s,y,size,col='#fff')=>{x.fillStyle=col;x.font='800 '+size+'px system-ui
 t('✨ Honest Opinion ✨',190,76,'#ffd166');t(d.name,370,120);t(d.total+(d.total===1?' friend has':' friends have')+' spoken 👀',470,56);t(title(d.total),590,70,'#ffd166');
 let y=760;meters(d).forEach(([l,v])=>{t(l+': '+v+'%',y,62);x.fillStyle='#ffffff40';x.fillRect(140,y+35,800,42);x.fillStyle='#ffd166';x.fillRect(140,y+35,8*v,42);y+=200});
 t('What do YOU think of me?',1550,64);t('Link in my status 👇',1650,52,'#ffd166');t(location.host,1800,38);return c}
+// sound is made in the browser, no audio files
+function sound(a){const out=a.createDynamicsCompressor();out.connect(a.destination);
+const noise=a.createBuffer(1,a.sampleRate,a.sampleRate),nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+const env=(t,vol,len)=>{const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(out);return g};
+const hiss=(t,vol,len,freq,type)=>{const s=a.createBufferSource(),f=a.createBiquadFilter();s.buffer=noise;f.type=type;f.frequency.value=freq;s.connect(f);f.connect(env(t,vol,len));s.start(t);s.stop(t+len)};
+const tone=(t,from,to,vol,len,type)=>{const o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len);o.connect(env(t,vol,len));o.start(t);o.stop(t+len)};
+const T=a.currentTime+.05;
+[523,659,784,1047].forEach((f,i)=>tone(T+i*.14,f,f,.5,.6,'triangle'));
+for(let k=0;k<9;k++){const t=T+.4+k*.65;tone(t,400,2200,.18,.55,'sine');const b=t+.58;hiss(b,1.6,.7,900,'lowpass');tone(b,150,40,1.2,.5,'sine');for(let j=0;j<25;j++)hiss(b+.1+Math.random()*.8,.5,.04,2500,'highpass')}}
+let rocket=()=>{};
+function party(){try{const a=new (window.AudioContext||window.webkitAudioContext)();a.resume();sound(a)}catch{}
+try{const v=new SpeechSynthesisUtterance('Happy New Year!');v.lang='en-IN';v.volume=1;v.rate=.85;v.pitch=1.2;speechSynthesis.speak(v)}catch{}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<9;k++)setTimeout(()=>rocket(),400+k*650)}
+// browsers allow sound only after a tap
+function gate(){const g=document.createElement('button');g.id='gate';g.innerHTML='<span>🎆</span>Tap to celebrate<em>Turn your volume up 🔊</em>';g.onclick=()=>{g.remove();party()};document.body.append(g)}
 // New Year fireworks
-function fireworks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('fx'),x=c.getContext('2d');let dots=[],n=0;
+function fireworks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('fx'),x=c.getContext('2d');let dots=[],rockets=[],n=0,flash=0;
+const burst=(px,py)=>{const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1+Math.random()*5;dots.push([px,py,Math.cos(a)*v,Math.sin(a)*v,1,h])}flash=.12};
+rocket=()=>rockets.push([c.width*(.1+Math.random()*.8),c.height,c.height*(.1+Math.random()*.4)]);
 (function frame(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);
 if(n++%45===0&&document.querySelector('.hero')){const px=c.width*(.15+Math.random()*.7),py=c.height*(.08+Math.random()*.4),h=Math.random()*360;for(let i=0;i<36;i++){const a=i/36*6.283,s=1+Math.random()*2.5;dots.push([px,py,Math.cos(a)*s,Math.sin(a)*s,1,h])}}
+if(flash>0){x.fillStyle='rgba(255,240,200,'+flash+')';x.fillRect(0,0,c.width,c.height);flash-=.01}
+rockets=rockets.filter(r=>{r[1]-=c.height/60;x.fillStyle='#ffe9a8';x.fillRect(r[0]-2,r[1],4,22);if(r[1]>r[2])return true;burst(r[0],r[1]);return false});
 dots=dots.filter(p=>p[4]>0);for(const p of dots){p[0]+=p[2];p[1]+=p[3];p[3]+=.025;p[4]-=.012;x.fillStyle='hsla('+p[5]+',100%,70%,'+Math.max(p[4],0)+')';x.beginPath();x.arc(p[0],p[1],2.6,0,6.3);x.fill()}
 requestAnimationFrame(frame)})()}
 function hero(line){const h=el('div','',{className:'hero'});h.innerHTML='<p class="hny">🎉 Happy New Year</p><p class="yr">2027</p>';h.append(Object.assign(document.createElement('p'),{textContent:line}));return h}
@@ -114,6 +136,6 @@ timer=setTimeout(async()=>{try{await load()}catch{}if(view.v==='pay')draw()},300
 else{el('p','Step 1: pay ₹99');btn('Pay ₹99',()=>open(PAY));el('p','Step 2: come back here and confirm');const ph=el('input','',{placeholder:'Phone or email used to pay',maxLength:60});
 btn('I have paid',async()=>{await api({action:'claim',id,key,phone:ph.value});await load();draw()})}back()}
 
-fireworks();fetch(API).catch(()=>{});
+fireworks();if(!key)gate();fetch(API).catch(()=>{});
 (async()=>{if(!id)return landing();if(!key)return friend();clear();el('p','Opening your page… (first time can take up to a minute)');await load();history.replaceState(view,'');draw()})().catch(e=>{clear();el('p',e.message)});
 </script></body></html>
