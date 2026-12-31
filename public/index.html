@@ -1,38 +1,61 @@
 ﻿<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Mirror</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Opinion</title>
 <style>
-:root{--bg:#dfe9ee;--card:#fff;--ink:#14213d;--accent:#5b2a86}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:24px 18px}h1{font:600 2rem/1.15 Georgia,serif}
-.c{background:var(--card);border-radius:200px 200px 16px 16px;padding:60px 20px 20px;border:6px solid #b8c7d1}
-input,textarea{width:100%;font:inherit;padding:12px;border:1px solid #9fb0bc;border-radius:8px;margin:6px 0}
-label{display:block;margin:8px 0}label input{width:auto;margin-right:8px}
-button{width:100%;font:600 1rem system-ui;padding:14px;margin-top:10px;border:0;border-radius:8px;background:var(--accent);color:#fff}
-p.q{font-weight:600}small a{color:inherit}
-</style></head><body><main><h1>Honest Mirror</h1><div class="c" id="app">Loading…</div>
-<p><small>Answers have no names attached. We store only what you type. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1b1145,#4a1d6e 60%,#9c2f6f) fixed;color:#fff;font:500 17px/1.45 'Baloo 2',system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:24px 18px}h1{font-size:2.3rem;font-weight:800;text-align:center;margin:0 0 14px;color:#ffd166}
+.c{background:#fff;color:#231650;border-radius:28px;padding:22px 18px;box-shadow:0 18px 50px #0007}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:2px solid #ddd5f3;border-radius:14px;margin:6px 0}
+label{display:block;padding:10px 14px;margin:8px 0;border:2px solid #ddd5f3;border-radius:14px}label input{width:auto;margin-right:10px;accent-color:#6d28d9}
+button{width:100%;font:800 1.05rem 'Baloo 2',system-ui;padding:13px;margin-top:10px;border:0;border-radius:99px;background:#ffd166;color:#231650;cursor:pointer}
+button.o{background:#f3efff;border:2px solid #ddd5f3;text-align:left;padding:14px 18px;border-radius:16px}button.o:active{background:#6d28d9;color:#fff}
+button.s{background:none;color:#6b6390;font-weight:500}
+p.q{font-weight:800;font-size:1.3rem;margin:8px 0}.a{background:#f3efff;border-radius:16px;padding:10px 14px;margin:10px 0}
+progress{width:100%;accent-color:#6d28d9}small{display:block;opacity:.75;text-align:center}
+h1::before,h1::after{content:' ✨'}
+body{background:radial-gradient(#ffffff40 2px,transparent 3px) 0 0/46px 46px,linear-gradient(160deg,#ff5f6d,#a63ec5 50%,#3a47d5) fixed}
+.c{border:5px solid #ffd166}
+button.o:nth-of-type(4n+1){background:#ffe3ec}button.o:nth-of-type(4n+2){background:#e2f4ff}button.o:nth-of-type(4n+3){background:#e6fbe8}button.o:nth-of-type(4n){background:#fff2d6}
+.g{text-align:center;font-size:2.6rem;margin:0}
+</style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading…</div>
+<p><small>The page owner sees the name you enter with your answers. We store only your name and answers. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
 <script>
 // EDIT THESE THREE
 const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers',WA='916300442917';
 const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
+const O=[['Your kindness 💛','Your humour 😂','Your confidence 😎','You always help 🤝'],
+['Phone addiction 📱','Getting angry fast 😤','Coming late ⏰','Overthinking 🤯'],
+['Very friendly 😊','Full attitude 😎','Silent type 🤫','Funny person 😂'],
+['Hard work 💪','Smart thinking 🧠','Loyalty 🤝','Positive energy ✨'],
+['A new business 🚀','Fitness 🏋️','Travelling ✈️','A new skill 🎨'],
+['Our trips 🧳','Late night talks 🌙','School or college days 🎒','Food outings 🍕'],
+['Kind, funny, loyal','Smart, calm, focused','Crazy, fun, loud','Honest, caring, strong'],
+['I am proud of you 🌟','I miss you 🥹','Thank you 🙏','Talk to me more 💬']];
 const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Server error. Try again.'}));if(!r.ok)throw new Error(d.error);return d}
 function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert(e.message)}b.disabled=false}}
 function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
-function create(){app.textContent='';el('p','Happy New Year! Before 2027 begins, find out what your friends really think of you 🪞',{className:'q'});
+function create(){app.textContent='';el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
 const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
 const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<4;c.value=q;l.append(c,q);return c});
 el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
 btn('Create my page',async()=>{const d=await api({action:'create',name:n.value,questions:boxes.filter(c=>c.checked).map(c=>c.value)});location.href='/?p='+d.id+'#'+d.key})}
-async function friend(){const d=await api({action:'get',id});app.textContent='';el('p',d.name+' wants your honest opinion. No need to tell your name.',{className:'q'});
-const t=d.questions.map(q=>{el('p',q);return el('textarea','',{maxLength:500,placeholder:'You can skip this'})});
-btn('Send my answers',async()=>{await api({action:'answer',id,answers:t.map(x=>x.value)});app.textContent='';el('p','🎉 Sent. Thank you!');btn('Make my own page',()=>location.href='/')})}
+async function friend(){const d=await api({action:'get',id}),ans=[];let i=0,who='';
+const send=async()=>{app.textContent='';el('p','Sending…');try{await api({action:'answer',id,answers:ans,who});app.textContent='';el('p','🎊',{className:'g'});el('p','Thank you '+who+'! Sent to '+d.name,{className:'q'});btn('Make my own page',()=>location.href='/')}catch(e){alert(e.message);i=0;show()}};
+const next=v=>{ans[i]=v;i++;i<d.questions.length?show():send()};
+function show(){app.textContent='';el('progress','',{max:d.questions.length,value:i});
+el('p',d.name+' asks: '+d.questions[i],{className:'q'});
+(O[Q.indexOf(d.questions[i])]||[]).forEach(o=>el('button',o,{className:'o',onclick:()=>next(o)}));
+el('button','Skip',{className:'s',onclick:()=>next('')})}
+app.textContent='';el('p','🥳',{className:'g'});el('p','Hey! '+d.name+' wants your honest opinion',{className:'q'});
+const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});el('small',d.name+' will see this name');
+btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()})}
 async function owner(){const d=await api({action:'results',id,key});app.textContent='';
-el('p',d.name+', friends who answered: '+d.total,{className:'q'});
+el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
 share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
-d.answers.forEach((a,n)=>{el('p','Friend '+(n+1),{className:'q'});a.forEach((x,i)=>x&&el('p',d.questions[i]+' '+x))});
+d.answers.forEach((a,n)=>{el('p','💌 '+d.names[n],{className:'q'});a.forEach((x,i)=>x&&el('p',d.questions[i]+' → '+x,{className:'a'}))});
 if(d.locked){el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
 el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
 btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id)))}

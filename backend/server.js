@@ -34,8 +34,10 @@ async function handler(req, res) {
     if (b.action === 'get') return out({ name: p.name, questions: p.questions });
     if (b.action === 'answer') {
       const a = p.questions.map((_, i) => clean(b.answers?.[i], 500));
+      const who = clean(b.who, 30);
+      if (!who) return out({ error: 'Enter your name or nickname.' }, 400);
       if (!a.some(Boolean)) return out({ error: 'Answer at least one question.' }, 400);
-      await db('answers', 'POST', { page_id: id, answers: a });
+      await db('answers', 'POST', { page_id: id, answers: [...a, who] });
       return out({ ok: true });
     }
     if (b.action === 'admin_unlock') {
@@ -46,14 +48,15 @@ async function handler(req, res) {
     if (b.action === 'delete') { await db(`pages?id=eq.${id}`, 'DELETE'); return out({ ok: true }); }
     if (b.action === 'results') {
       const all = await db(`answers?page_id=eq.${id}&order=id.asc`);
-      let shown = all.map(x => x.answers), locked = 0;
+      const k = p.questions.length, names = all.map(x => x.answers[k] || 'Friend');
+      let shown = all.map(x => x.answers.slice(0, k)), locked = 0;
       if (!p.unlocked && all.length) {
         let n = 0;
         const first = shown[0].map(a => (a && n < FREE ? (n++, a) : ''));
         locked = shown.flat().filter(Boolean).length - n;
         shown = [first];
       }
-      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, total: all.length, locked, answers: shown });
+      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, total: all.length, locked, answers: shown, names: names.slice(0, shown.length) });
     }
     out({ error: 'Unknown action' }, 400);
   } catch (e) {
