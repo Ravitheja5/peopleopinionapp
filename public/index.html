@@ -2,27 +2,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Opinion</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1b1145,#4a1d6e 60%,#9c2f6f) fixed;color:#fff;font:500 17px/1.45 'Baloo 2',system-ui,sans-serif}
-main{max-width:440px;margin:auto;padding:24px 18px}h1{font-size:2.3rem;font-weight:800;text-align:center;margin:0 0 14px;color:#ffd166}
-.c{background:#fff;color:#231650;border-radius:28px;padding:22px 18px;box-shadow:0 18px 50px #0007}
-input,textarea{width:100%;font:inherit;padding:13px 16px;border:2px solid #ddd5f3;border-radius:14px;margin:6px 0}
-label{display:block;padding:10px 14px;margin:8px 0;border:2px solid #ddd5f3;border-radius:14px}label input{width:auto;margin-right:10px;accent-color:#6d28d9}
-button{width:100%;font:800 1.05rem 'Baloo 2',system-ui;padding:13px;margin-top:10px;border:0;border-radius:99px;background:#ffd166;color:#231650;cursor:pointer}
-button.o{background:#f3efff;border:2px solid #ddd5f3;text-align:left;padding:14px 18px;border-radius:16px}button.o:active{background:#6d28d9;color:#fff}
-button.s{background:none;color:#6b6390;font-weight:500}
-p.q{font-weight:800;font-size:1.3rem;margin:8px 0}.a{background:#f3efff;border-radius:16px;padding:10px 14px;margin:10px 0}
-progress{width:100%;accent-color:#6d28d9}small{display:block;opacity:.75;text-align:center}
-h1::before,h1::after{content:' ✨'}
-body{background:radial-gradient(#ffffff40 2px,transparent 3px) 0 0/46px 46px,linear-gradient(160deg,#ff5f6d,#a63ec5 50%,#3a47d5) fixed}
-.c{border:5px solid #ffd166}
-button.o:nth-of-type(4n+1){background:#ffe3ec}button.o:nth-of-type(4n+2){background:#e2f4ff}button.o:nth-of-type(4n+3){background:#e6fbe8}button.o:nth-of-type(4n){background:#fff2d6}
-.g{text-align:center;font-size:2.6rem;margin:0}
-.f{margin:20px 0 6px;padding:10px 16px;border-radius:99px;background:#231650;color:#ffd166;font-weight:800;text-align:center}
-.k{margin:12px 0;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #23165030;border:2px solid var(--t)}
-.k b{display:block;background:var(--t);padding:8px 14px;font-size:.95rem}.k span{display:block;padding:14px;font-size:1.25rem;font-weight:800;text-align:center}
-.k:nth-of-type(4n+1){--t:#ffc2d4}.k:nth-of-type(4n+2){--t:#bfe3ff}.k:nth-of-type(4n+3){--t:#c4efc9}.k:nth-of-type(4n){--t:#ffe2a8}
-</style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading… (first time can take up to a minute)</div>
-<p><small>The page owner sees the name you enter with your answers. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: <a href="mailto:support@sanchays.com" style="color:#ffd166">support@sanchays.com</a></small></p></main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1d1240;background-image:linear-gradient(170deg,#1d1240,#4b1d6b);background-attachment:fixed;color:#fff;font:500 17px/1.45 'Baloo 2',system-ui,sans-serif}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:440px;margin:auto;padding:22px 18px 40px}
+h1{font-size:1.9rem;line-height:1.2;margin:8px 0 16px;text-align:center}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.hero .hny{font-size:2rem;font-weight:800;margin:0;animation:up .8s both}
+.hero .yr{font-size:7.5rem;font-weight:800;line-height:1.05;margin:0;background:linear-gradient(90deg,#ffd166,#ff7a9c,#8fd3ff,#ffd166);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,up 1s both}
+.hero p{animation:up 1.2s both}
+@keyframes shine{to{background-position:300%}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+input{width:100%;font:inherit;padding:15px 18px;border:0;border-radius:16px;margin:8px 0;color:#1d1240;background:#fff}
+label{display:flex;gap:12px;align-items:center;background:#fff;color:#1d1240;padding:13px 16px;border-radius:16px;margin:8px 0}label input{width:20px;height:20px;margin:0;flex:none;accent-color:#6d28d9}
+button{display:block;width:100%;font:800 1.1rem 'Baloo 2',system-ui,sans-serif;padding:15px;margin:12px 0 0;border:0;border-radius:18px;background:#ffd166;color:#1d1240;cursor:pointer}
+button.s{background:#ffffff1f;color:#fff}button.link{background:none;color:#cfc6f0;font-weight:500;font-size:1rem}
+button.o{background:#fff;font-size:1.2rem;padding:18px;text-align:left}button.o:active{background:#ffd166}
+button.row{background:#fff;display:flex;justify-content:space-between;text-align:left;padding:18px}
+.card{background:#fff;color:#1d1240;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0005}
+.card small{display:block;color:#6b6390;font-size:1rem;text-align:left}.card b{display:block;font-size:1.55rem;line-height:1.3;margin-top:8px}
+.card.lock{background:#ffffff1f;color:#fff;text-align:center;box-shadow:none}
+progress{width:100%;height:14px;accent-color:#f0527a}
+small{display:block;text-align:center;color:#cfc6f0;margin-top:8px}small a{color:#ffd166}
+p{text-align:center}img{width:100%;border-radius:22px;margin-top:8px}
+</style></head><body><canvas id="fx"></canvas><main id="app">Loading…</main>
 <script>
 // SETTINGS
 const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers';
@@ -38,26 +39,12 @@ const O=[['100% Super calm 😇','75% Mostly calm 🙂','50% Depends on the day 
 ['Our trips 🧳','Late night talks 🌙','School or college days 🎒','Food outings 🍕'],
 ['Kind, funny, loyal','Smart, calm, focused','Crazy, fun, loud','Honest, caring, strong'],
 ['I am proud of you 🌟','I miss you 🥹','Thank you 🙏','Talk to me more 💬']];
-const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
+const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1),SUPPORT='support@sanchays.com';
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Server error. Try again.'}));if(!r.ok)throw new Error(d.error);return d}
-function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;const t=b.textContent,w=setTimeout(()=>b.textContent='Please wait, server is waking up…',3000);try{await fn(b)}catch(e){alert(e.message)}clearTimeout(w);if(b.textContent.startsWith('Please wait'))b.textContent=t;b.disabled=false}}
-function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
-function create(){app.textContent='';let mine;try{mine=localStorage.getItem('mine')}catch{}if(mine)btn('Open my page',()=>location.href='/'+mine);el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
-const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
-const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<5;c.value=q;l.append(c,q);return c});
-el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
-btn('Create my page',async()=>{if(boxes.filter(c=>c.checked).length>8)return alert('Choose up to 8 questions.');const d=await api({action:'create',name:n.value,questions:boxes.filter(c=>c.checked).map(c=>c.value)});location.href='/?p='+d.id+'#'+d.key});tell()}
-async function friend(){const d=await api({action:'get',id}),ans=[];let i=0,who='';
-const send=async()=>{app.textContent='';el('p','Sending…');try{await api({action:'answer',id,answers:ans,who});app.textContent='';el('p','🎊',{className:'g'});el('p','Thank you '+who+'! Sent to '+d.name,{className:'q'});el('p','Now YOUR turn: what do friends think about you? 😏',{className:'q'});btn('Make my own page',()=>location.href='/');tell()}catch(e){alert(e.message);i=0;show()}};
-const next=v=>{ans[i]=v;i++;i<d.questions.length?show():send()};
-function show(){app.textContent='';el('progress','',{max:d.questions.length,value:i});
-el('p',d.name+' asks: '+d.questions[i],{className:'q'});
-(O[Q.indexOf(d.questions[i])]||[]).forEach(o=>el('button',o,{className:'o',onclick:()=>next(o)}));
-el('button','Skip',{className:'s',onclick:()=>next('')})}
-app.textContent='';el('p','🥳',{className:'g'});el('p','Hey! '+d.name+' wants your honest opinion',{className:'q'});
-const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});el('small',d.name+' will see this name');
-btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()})}
+function btn(text,fn,cls){const b=el('button',text,{className:cls||''});b.onclick=async()=>{b.disabled=true;const t=b.innerHTML,w=setTimeout(()=>b.textContent='Please wait, server is waking up…',3000);try{await fn(b)}catch(e){alert(e.message)}clearTimeout(w);if(b.textContent.startsWith('Please wait'))b.innerHTML=t;b.disabled=false};return b}
+const clear=()=>{app.textContent='';scrollTo(0,0)};
+function footer(){const s=el('small','Help and refunds: ');s.append(Object.assign(document.createElement('a'),{href:'mailto:'+SUPPORT,textContent:SUPPORT}))}
 const M={[Q[0]]:'😤 Anger control',[Q[1]]:'🤝 Trust',[Q[2]]:'🎉 Fun'};
 function meters(d){return Object.keys(M).map(q=>{const i=d.questions.indexOf(q),v=d.answers.map(a=>parseInt(a[i])).filter(x=>x>0);return v.length?[M[q],Math.round(v.reduce((s,x)=>s+x,0)/v.length)]:null}).filter(Boolean)}
 const title=n=>n>=10?'Living Legend 👑':n>=5?'Friendship Magnet 🧲':n>=3?'Crowd Favourite 🌟':n>=1?'Rising Star ⭐':'Mystery Person 🕵️';
@@ -66,29 +53,67 @@ const t=(s,y,size,col='#fff')=>{x.fillStyle=col;x.font='800 '+size+'px system-ui
 t('✨ Honest Opinion ✨',190,76,'#ffd166');t(d.name,370,120);t(d.total+(d.total===1?' friend has':' friends have')+' spoken 👀',470,56);t(title(d.total),590,70,'#ffd166');
 let y=760;meters(d).forEach(([l,v])=>{t(l+': '+v+'%',y,62);x.fillStyle='#ffffff40';x.fillRect(140,y+35,800,42);x.fillStyle='#ffd166';x.fillRect(140,y+35,8*v,42);y+=200});
 t('What do YOU think of me?',1550,64);t('Link in my status 👇',1650,52,'#ffd166');t(location.host,1800,38);return c}
-function story(d){const c=card(d),img=document.createElement('img');img.src=c.toDataURL('image/png');img.style.cssText='width:100%;border-radius:18px;margin-top:14px';app.append(img);
-let file;c.toBlob(b=>file=new File([b],'honest-opinion.png',{type:'image/png'}));
-btn('📸 Share my story card',async()=>{if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]}).catch(()=>{});else{const a=document.createElement('a');a.href=img.src;a.download='honest-opinion.png';a.click()}});
-el('small','Put this card on your status, then add your friend link with it.')}
-function tell(){btn('📣 Tell friends about this app',()=>open('https://wa.me/?text='+encodeURIComponent('Find out what your friends really think about you 👀 Free to create: '+location.origin)))}
-let timer;
-async function owner(edit){clearTimeout(timer);edit=edit===true;const d=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}app.textContent='';
-el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
-el('p','Save this page’s link. It is your private key to the answers.');
-share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly for my New Year:');
-el('p','Your title: '+title(d.total),{className:'q'});
-meters(d).forEach(([l,v])=>{el('div',l+': '+v+'%',{className:'a'}).append(Object.assign(document.createElement('progress'),{max:100,value:v}))});
-if(d.total)story(d);
-d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answers[n];if(!a){el('p','🔒 Answers locked',{className:'a'});return}a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
-if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
-el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
-if(d.claimed&&!edit){el('p','⏳ Checking your payment. Keep this link; answers open here after we confirm.');btn('Change phone or email',()=>owner(true));timer=setTimeout(()=>owner().catch(()=>{}),30000)}
-else{btn('1. Pay ₹99',()=>open(PAY));const ph=el('input','',{placeholder:'Phone or email used to pay',maxLength:60});
-btn('2. I have paid',async()=>{await api({action:'claim',id,key,phone:ph.value});await owner()})}}
-btn('Refresh',()=>owner());btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
-fetch(API).catch(()=>{});
-(id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
+// New Year fireworks
+function fireworks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('fx'),x=c.getContext('2d');let dots=[],n=0;
+(function frame(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);
+if(n++%45===0&&document.querySelector('.hero')){const px=c.width*(.15+Math.random()*.7),py=c.height*(.08+Math.random()*.4),h=Math.random()*360;for(let i=0;i<36;i++){const a=i/36*6.283,s=1+Math.random()*2.5;dots.push([px,py,Math.cos(a)*s,Math.sin(a)*s,1,h])}}
+dots=dots.filter(p=>p[4]>0);for(const p of dots){p[0]+=p[2];p[1]+=p[3];p[3]+=.025;p[4]-=.012;x.fillStyle='hsla('+p[5]+',100%,70%,'+Math.max(p[4],0)+')';x.beginPath();x.arc(p[0],p[1],2.6,0,6.3);x.fill()}
+requestAnimationFrame(frame)})()}
+function hero(line){const h=el('div','',{className:'hero'});h.innerHTML='<p class="hny">🎉 Happy New Year</p><p class="yr">2027</p>';h.append(Object.assign(document.createElement('p'),{textContent:line}));return h}
+
+// visitor without a link: greeting, then create page
+function landing(){clear();const h=hero('Find out what your friends really think about you');let mine;try{mine=localStorage.getItem('mine')}catch{}
+h.append(btn('Start ✨',()=>go('create')));if(mine)h.append(btn('Open my page',()=>location.href='/'+mine,'s'));footer()}
+function create(){clear();el('h1','Create your page');const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
+el('p','Pick up to 8 questions');
+const boxes=Q.map((q,i)=>{const l=el('label');const c=Object.assign(document.createElement('input'),{type:'checkbox',checked:i<5,value:q});l.append(c,q);return c});
+el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
+btn('Create my page',async()=>{const q=boxes.filter(c=>c.checked).map(c=>c.value);if(q.length>8)return alert('Choose up to 8 questions.');const d=await api({action:'create',name:n.value,questions:q});location.href='/?p='+d.id+'#'+d.key});
+btn('← Back',()=>history.back(),'link')}
+
+// friend: greeting, one question per screen, thank you
+async function friend(){const d=await api({action:'get',id}),ans=[];let i=0,who='';
+const send=async()=>{clear();el('p','Sending…');try{await api({action:'answer',id,answers:ans,who});clear();const h=hero('Thank you '+who+'! Sent to '+d.name+' 🎊');h.append(el('p','Now your turn. What do friends think about you? 😏'),btn('Make my own page',()=>location.href='/'),btn('📣 Tell friends about this app',()=>open('https://wa.me/?text='+encodeURIComponent('Find out what your friends really think about you 👀 '+location.origin)),'s'))}catch(e){alert(e.message);i=0;show()}};
+const next=v=>{ans[i]=v;i++;i<d.questions.length?show():send()};
+function show(){clear();el('progress','',{max:d.questions.length,value:i});el('small','Question '+(i+1)+' of '+d.questions.length);el('h1',d.questions[i]);
+(O[Q.indexOf(d.questions[i])]||[]).forEach(o=>el('button',o,{className:'o',onclick:()=>next(o)}));
+el('button','Skip',{className:'link',onclick:()=>next('')})}
+clear();const h=hero(d.name+' wants your honest opinion');
+const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});
+h.append(nm,el('small',d.name+' will see this name'),btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()}))}
+
+// owner: home, friends list, one friend, meter, unlock
+let D,view={v:'home'},timer;
+async function load(){D=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}}
+function go(v,n){view={v,n};history.pushState(view,'');draw()}
+onpopstate=e=>{view=e.state||{v:'home'};draw()};
+function draw(){clearTimeout(timer);if(!id)return view.v==='create'?create():landing();if(!D)return;clear();({home,list,one,meter,pay})[view.v]()}
+const back=()=>btn('← Back',()=>history.back(),'link');
+function home(){el('h1','Hi '+D.name+' 🎁');
+const c=el('div','',{className:'card'});c.innerHTML='<small></small><b></b>';c.firstChild.textContent='Friends who answered: '+D.total;c.lastChild.textContent=title(D.total);
+if(D.total){btn('💌 Read answers',()=>go('list'));btn('🏆 My meter and story card',()=>go('meter'))}else el('p','No answers yet. Send your link to friends 👇');
+const url=location.origin+'/?p='+id,msg='What do you really think of me? Answer honestly for my New Year:';
+btn('Share my link on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)),D.total?'s':'');
+btn('Copy friend link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'},'s');
+btn('Refresh',async()=>{await load();draw()},'s');
+el('small','Save this page’s address. It is your private key to the answers.');
+btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});try{localStorage.removeItem('mine')}catch{}location.href='/'}},'link');footer()}
+function list(){el('h1','Who replied 👀');D.names.forEach((w,n)=>{const b=btn('',()=>go('one',n),'row');b.append(Object.assign(document.createElement('span'),{textContent:'💌 '+w}),Object.assign(document.createElement('span'),{textContent:D.answers[n]?'›':'🔒'}))});
+if(D.locked)btn('🔓 Unlock all answers, ₹99',()=>go('pay'));back()}
+function one(){el('h1',D.names[view.n]+' says');const a=D.answers[view.n];
+if(a)a.forEach((x,i)=>{if(!x&&!D.unlocked)return;const c=el('div','',{className:'card'});c.append(Object.assign(document.createElement('small'),{textContent:D.questions[i]}),Object.assign(document.createElement('b'),{textContent:x||'Skipped'}))});
+if(!D.unlocked&&D.locked){el('div',a?'🔒 More answers are locked':'🔒 '+D.names[view.n]+'’s answers are locked',{className:'card lock'});btn('🔓 Unlock all answers, ₹99',()=>go('pay'))}back()}
+function meter(){el('h1','Your meter 🏆');
+meters(D).forEach(([l,v])=>{const c=el('div','',{className:'card'});c.append(Object.assign(document.createElement('b'),{textContent:l+': '+v+'%'}),Object.assign(document.createElement('progress'),{max:100,value:v}))});
+const cv=card(D),img=el('img','',{src:cv.toDataURL('image/png'),alt:'Your story card'});let file;cv.toBlob(b=>file=new File([b],'honest-opinion.png',{type:'image/png'}));
+btn('📸 Share my story card',async()=>{if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]}).catch(()=>{});else{const a=document.createElement('a');a.href=img.src;a.download='honest-opinion.png';a.click()}});back()}
+function pay(edit){el('h1',D.unlocked?'Unlocked 🎉':'Unlock all answers');
+if(D.unlocked){btn('💌 Read answers',()=>go('list'));return}
+if(D.claimed&&edit!==true){el('div','⏳ Checking your payment. Answers open here after we confirm.',{className:'card'});btn('Change phone or email',()=>{clearTimeout(timer);clear();pay(true)},'s');
+timer=setTimeout(async()=>{try{await load()}catch{}if(view.v==='pay')draw()},30000)}
+else{el('p','Step 1: pay ₹99');btn('Pay ₹99',()=>open(PAY));el('p','Step 2: come back here and confirm');const ph=el('input','',{placeholder:'Phone or email used to pay',maxLength:60});
+btn('I have paid',async()=>{await api({action:'claim',id,key,phone:ph.value});await load();draw()})}back()}
+
+fireworks();fetch(API).catch(()=>{});
+(async()=>{if(!id)return landing();if(!key)return friend();clear();el('p','Opening your page… (first time can take up to a minute)');await load();history.replaceState(view,'');draw()})().catch(e=>{clear();el('p',e.message)});
 </script></body></html>
-
-
-
