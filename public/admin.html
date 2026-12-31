@@ -12,6 +12,6 @@ rows.filter(p=>(p.id+' '+p.name).toLowerCase().includes(t)).forEach(p=>{const c=
 const i=document.createElement('div');i.textContent=p.name+' | code: '+p.id+' | friends: '+(p.answers[0]?.count||0)+' | '+new Date(p.created_at).toLocaleString('en-IN');
 const b=document.createElement('button');b.textContent=p.unlocked?'Lock again':'Unlock';
 b.onclick=async()=>{if(!confirm(b.textContent+': '+p.name+' ('+p.id+')?'))return;try{await api({action:p.unlocked?'admin_lock':'admin_unlock',id:p.id});await load()}catch(e){alert(e.message)}};
-if(p.claim){const w=document.createElement('b');w.textContent=(p.unlocked?'':'💰 Says paid: ')+p.claim;i.append(document.createElement('br'),w)}c.append(i,b);list.append(c)})}
+if(p.claim){const w=document.createElement('b');w.textContent=(p.unlocked?'':'💰 Says paid: ')+p.claim;i.append(document.createElement('br'),w)}const l=document.createElement('button');l.textContent='Copy owner link';l.onclick=async()=>{const u=location.origin+'/?p='+p.id+'#'+p.owner_key;try{await navigator.clipboard.writeText(u);l.textContent='Copied'}catch{prompt('Copy this link',u)}};c.append(i,b,l);list.append(c)})}
 go.onclick=load;q.oninput=draw;
 </script></html>

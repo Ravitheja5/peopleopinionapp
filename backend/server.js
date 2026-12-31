@@ -30,7 +30,7 @@ async function handler(req, res) {
     const admin = () => E.ADMIN_KEY && b.admin === E.ADMIN_KEY;
     if (b.action === 'admin_list') {
       if (!admin()) return out({ error: 'Wrong admin key.' }, 403);
-      return out(await db('pages?select=id,name,created_at,unlocked,claim,answers(count)&order=created_at.desc&limit=500'));
+      return out(await db('pages?select=id,name,created_at,unlocked,claim,owner_key,answers(count)&order=created_at.desc&limit=500'));
     }
     const id = clean(b.id, 20);
     if (!/^[\w-]+$/.test(id)) return out({ error: 'Page not found.' }, 404);

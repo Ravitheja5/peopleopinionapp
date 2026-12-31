@@ -40,7 +40,7 @@ function el(tag,text,props){const e=document.createElement(tag);if(text)e.textCo
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Server error. Try again.'}));if(!r.ok)throw new Error(d.error);return d}
 function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert(e.message)}b.disabled=false}}
 function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
-function create(){app.textContent='';el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
+function create(){app.textContent='';let mine;try{mine=localStorage.getItem('mine')}catch{}if(mine)btn('Open my page',()=>location.href='/'+mine);el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
 const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
 const boxes=Q.map((q,i)=>{const l=el('label');const c=document.createElement('input');c.type='checkbox';c.checked=i<4;c.value=q;l.append(c,q);return c});
 el('p','Friends answer free. Unlock all answers for ₹99, once, for this page.');
@@ -55,7 +55,7 @@ el('button','Skip',{className:'s',onclick:()=>next('')})}
 app.textContent='';el('p','🥳',{className:'g'});el('p','Hey! '+d.name+' wants your honest opinion',{className:'q'});
 const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});el('small',d.name+' will see this name');
 btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()})}
-async function owner(){const d=await api({action:'results',id,key});app.textContent='';
+async function owner(){const d=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}app.textContent='';
 el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
 share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
