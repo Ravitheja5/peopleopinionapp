@@ -30,7 +30,7 @@ async function handler(req, res) {
     const admin = () => E.ADMIN_KEY && b.admin === E.ADMIN_KEY;
     if (b.action === 'admin_list') {
       if (!admin()) return out({ error: 'Wrong admin key.' }, 403);
-      return out(await db('pages?select=id,name,created_at,unlocked,answers(count)&order=created_at.desc&limit=500'));
+      return out(await db('pages?select=id,name,created_at,unlocked,claim,answers(count)&order=created_at.desc&limit=500'));
     }
     const id = clean(b.id, 20);
     if (!/^[\w-]+$/.test(id)) return out({ error: 'Page not found.' }, 404);
@@ -55,6 +55,11 @@ async function handler(req, res) {
     }
     if (b.key !== p.owner_key) return out({ error: 'This owner link is not valid.' }, 403);
     if (b.action === 'delete') { await db(`pages?id=eq.${id}`, 'DELETE'); return out({ ok: true }); }
+    if (b.action === 'claim') {
+      const phone = clean(b.phone, 60);
+      if (phone.length < 8) return out({ error: 'Enter the phone or email you used to pay.' }, 400);
+      await db(`pages?id=eq.${id}`, 'PATCH', { claim: phone }); return out({ ok: true });
+    }
     if (b.action === 'results') {
       const all = await db(`answers?page_id=eq.${id}&order=id.asc`);
       const k = p.questions.length, names = all.map(x => x.answers[k] || 'Friend');
@@ -65,7 +70,7 @@ async function handler(req, res) {
         locked = shown.flat().filter(Boolean).length - n;
         shown = [first];
       }
-      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, total: all.length, locked, answers: shown, names });
+      return out({ name: p.name, questions: p.questions, unlocked: p.unlocked, claimed: !!p.claim, total: all.length, locked, answers: shown, names });
     }
     out({ error: 'Unknown action' }, 400);
   } catch (e) {

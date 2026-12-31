@@ -62,8 +62,9 @@ share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly
 d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answers[n];if(!a){el('p','🔒 Answers locked',{className:'a'});return}a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
 if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
 el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
-el('p','1. Pay ₹99 on PeerSeek. 2. Send us your page code: '+id+'. We unlock after checking the payment.');
-btn('Pay ₹99',()=>open(PAY));btn('Send my page code on WhatsApp',()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent('I paid ₹99. Page code: '+id+'. Name or number used for payment: ')))}
+if(d.claimed){el('p','⏳ Checking your payment. Keep this link; answers open here after we confirm.');setTimeout(()=>owner().catch(()=>{}),30000)}
+else{btn('1. Pay ₹99',()=>open(PAY));const ph=el('input','',{placeholder:'Phone or email used to pay',maxLength:60});
+btn('2. I have paid',async()=>{await api({action:'claim',id,key,phone:ph.value});await owner()})}}
 btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
 (id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
 </script></body></html>

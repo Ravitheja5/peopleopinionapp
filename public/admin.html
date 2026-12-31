@@ -6,12 +6,12 @@ button{background:#231650;color:#ffd166;font-weight:700;border:0}.c{background:#
 <script>
 const API='https://peopleopinionapp-backend.onrender.com';let rows=[];
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,admin:k.value})});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
-async function load(){m.textContent='Loading…';try{rows=await api({action:'admin_list'});draw()}catch(e){m.textContent=e.message}}
+async function load(){m.textContent='Loading…';try{rows=await api({action:'admin_list'});rows.sort((a,b)=>(!!b.claim&&!b.unlocked)-(!!a.claim&&!a.unlocked));draw()}catch(e){m.textContent=e.message}}
 function draw(){const t=q.value.trim().toLowerCase(),paid=rows.filter(p=>p.unlocked).length;m.textContent='Pages: '+rows.length+' | Unlocked: '+paid;list.textContent='';
 rows.filter(p=>(p.id+' '+p.name).toLowerCase().includes(t)).forEach(p=>{const c=document.createElement('div');c.className='c'+(p.unlocked?' u':'');
 const i=document.createElement('div');i.textContent=p.name+' | code: '+p.id+' | friends: '+(p.answers[0]?.count||0)+' | '+new Date(p.created_at).toLocaleString('en-IN');
 const b=document.createElement('button');b.textContent=p.unlocked?'Lock again':'Unlock';
 b.onclick=async()=>{if(!confirm(b.textContent+': '+p.name+' ('+p.id+')?'))return;try{await api({action:p.unlocked?'admin_lock':'admin_unlock',id:p.id});await load()}catch(e){alert(e.message)}};
-c.append(i,b);list.append(c)})}
+if(p.claim){const w=document.createElement('b');w.textContent=(p.unlocked?'':'💰 Says paid: ')+p.claim;i.append(document.createElement('br'),w)}c.append(i,b);list.append(c)})}
 go.onclick=load;q.oninput=draw;
 </script></html>
