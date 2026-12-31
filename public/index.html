@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Honest Opinion</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap');
@@ -21,11 +21,11 @@ button.o:nth-of-type(4n+1){background:#ffe3ec}button.o:nth-of-type(4n+2){backgro
 .k{margin:12px 0;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #23165030;border:2px solid var(--t)}
 .k b{display:block;background:var(--t);padding:8px 14px;font-size:.95rem}.k span{display:block;padding:14px;font-size:1.25rem;font-weight:800;text-align:center}
 .k:nth-of-type(4n+1){--t:#ffc2d4}.k:nth-of-type(4n+2){--t:#bfe3ff}.k:nth-of-type(4n+3){--t:#c4efc9}.k:nth-of-type(4n){--t:#ffe2a8}
-</style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading…</div>
-<p><small>The page owner sees the name you enter with your answers. We store only your name and answers. Owners can delete their page any time. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
+</style></head><body><main><h1>Honest Opinion</h1><div class="c" id="app">Loading… (first time can take up to a minute)</div>
+<p><small>The page owner sees the name you enter with your answers. Owners can delete their page any time. <a href="/privacy.html" style="color:#ffd166">Privacy policy</a>. Unlock is ₹99 once per page; refunds or help: support@sanchays.com</small></p></main>
 <script>
-// EDIT THESE THREE
-const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers',WA='916300442917';
+// SETTINGS
+const API='https://peopleopinionapp-backend.onrender.com',PAY='https://peerseek.io/ravitheja/products/V33mnd/honest-mirror-unlock-all-answers';
 const Q=['What is the best thing about me?','What is one habit I should change?','What did you think when you first met me?','What is my biggest strength?','What should I try in 2027?','Which memory with me do you like most?','Describe me in three words.','What do you want to tell me but never have?'];
 const O=[['Your kindness 💛','Your humour 😂','Your confidence 😎','You always help 🤝'],
 ['Phone addiction 📱','Getting angry fast 😤','Coming late ⏰','Overthinking 🤯'],
@@ -38,7 +38,7 @@ const O=[['Your kindness 💛','Your humour 😂','Your confidence 😎','You al
 const app=document.getElementById('app'),P=new URLSearchParams(location.search),id=P.get('p'),key=location.hash.slice(1);
 function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);app.append(e);return e}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Server error. Try again.'}));if(!r.ok)throw new Error(d.error);return d}
-function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert(e.message)}b.disabled=false}}
+function btn(text,fn){const b=el('button',text);b.onclick=async()=>{b.disabled=true;const t=b.textContent,w=setTimeout(()=>b.textContent='Please wait, server is waking up…',3000);try{await fn(b)}catch(e){alert(e.message)}clearTimeout(w);if(b.textContent.startsWith('Please wait'))b.textContent=t;b.disabled=false}}
 function share(url,msg){btn('Share on WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(msg+' '+url)));btn('Copy link',async b=>{await navigator.clipboard.writeText(url);b.textContent='Copied'})}
 function create(){app.textContent='';let mine;try{mine=localStorage.getItem('mine')}catch{}if(mine)btn('Open my page',()=>location.href='/'+mine);el('p','🎉 Happy New Year! What do your friends think about you?',{className:'q'});
 const n=el('input','',{placeholder:'Your name or nickname',maxLength:40});
@@ -55,17 +55,19 @@ el('button','Skip',{className:'s',onclick:()=>next('')})}
 app.textContent='';el('p','🥳',{className:'g'});el('p','Hey! '+d.name+' wants your honest opinion',{className:'q'});
 const nm=el('input','',{placeholder:'Your name or nickname (required)',maxLength:30});el('small',d.name+' will see this name');
 btn('Start',()=>{who=nm.value.trim();if(!who)return alert('Enter your name or nickname.');show()})}
-async function owner(){const d=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}app.textContent='';
+let timer;
+async function owner(edit){clearTimeout(timer);edit=edit===true;const d=await api({action:'results',id,key});try{localStorage.setItem('mine',location.search+location.hash)}catch{}app.textContent='';
 el('p','🎁',{className:'g'});el('p','Hi '+d.name+'! Friends who answered: '+d.total,{className:'q'});
 el('p','Save this page’s link. It is your private key to the answers.');
 share(location.origin+'/?p='+id,'What do you really think of me? Answer honestly:');
 d.names.forEach((who,n)=>{el('div','💌 '+who,{className:'f'});const a=d.answers[n];if(!a){el('p','🔒 Answers locked',{className:'a'});return}a.forEach((x,i)=>{if(!x)return;const k=el('div','',{className:'k'}),h=document.createElement('b'),v=document.createElement('span');h.textContent=d.questions[i];v.textContent=x;k.append(h,v)})});
 if(d.locked){const k=el('div','',{className:'k'});k.innerHTML='<b>🔒 Locked answers</b><span>💜 💛 💚</span>';
 el('p',d.locked+' more answers are hiding in your mirror 👀',{className:'q'});
-if(d.claimed){el('p','⏳ Checking your payment. Keep this link; answers open here after we confirm.');setTimeout(()=>owner().catch(()=>{}),30000)}
+if(d.claimed&&!edit){el('p','⏳ Checking your payment. Keep this link; answers open here after we confirm.');btn('Change phone or email',()=>owner(true));timer=setTimeout(()=>owner().catch(()=>{}),30000)}
 else{btn('1. Pay ₹99',()=>open(PAY));const ph=el('input','',{placeholder:'Phone or email used to pay',maxLength:60});
 btn('2. I have paid',async()=>{await api({action:'claim',id,key,phone:ph.value});await owner()})}}
-btn('Refresh',owner);btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
+btn('Refresh',()=>owner());btn('Delete my page',async()=>{if(confirm('Delete this page and all answers?')){await api({action:'delete',id,key});location.href='/'}})}
+fetch(API).catch(()=>{});
 (id?(key?owner():friend()):Promise.resolve(create())).catch(e=>app.textContent=e.message);
 </script></body></html>
 
